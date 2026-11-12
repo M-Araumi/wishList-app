@@ -4,18 +4,20 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
-  },
+  "dev": "node --env-file=.env --import tsx --watch src/index.ts",
+  "build": "tsc",
+  "start": "node --env-file=.env dist/index.js",
+  "typecheck": "tsc --noEmit",
+  "test": "vitest run"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
     "@hono/node-server": "^2.1.5",
-    "hono": "^4.13.13"
+    "hono": "^4.13.13",
+    "mysql2": "^3.24.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
