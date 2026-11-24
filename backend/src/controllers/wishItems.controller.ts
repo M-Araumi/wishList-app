@@ -1,15 +1,12 @@
-import { createWishItemService } from "../services/wishItems.service.js";
+import { createWishItemService,findWishItemByIdService } from "../services/wishItems.service.js";
 import { validateCreateWishItem } from "../validators/wishItems.validator.js";
 import type { Context } from "hono";
-import type { CreateWishItemRequest } from "../types/index.js";
 
 export const createWishItemController = async (c: Context) => {
     try{
         const request: unknown = await c.req.json();
         const checkedRequest =validateCreateWishItem(request)
-        if (!checkedRequest){
-            return c.json({message:"入力内容が不正です"},400);
-        }
+        if (!checkedRequest) return c.json({message:"入力内容が不正です"},400);
         const usrId = "test-user-001";
         const result = await createWishItemService(request, usrId);
         if (result.affectedRows === 1) {
@@ -30,5 +27,16 @@ export const createWishItemController = async (c: Context) => {
             return c.json({message: error.message},404);
         }
         return c.json({message: "予期せぬエラーが発生しました"},500);
+    }
+};
+
+export const findWishItemController = async (c: Context) => {
+    const wishItemId = c.req.param("wishItemId");
+    if(!wishItemId) return c.json({message:"入力内容が不正です"},400);
+    const findWishItem = await findWishItemByIdService(wishItemId);
+    if (findWishItem === null){
+        return c.json({message: "指定された申請が見つかりません"},404);
+    }else{
+        return c.json({item: findWishItem},200);
     }
 };

@@ -16,3 +16,16 @@ export type CreateWishItemRequest = {
     wishItemPriority: number,
     wishItemReason: string | null
 }
+
+export type WishItem = {
+    wishItemId: string,
+    wishItemName: string,
+    categoryId: number,
+    wishItemAmount: number,
+    wishItemPriority: number,
+    wishItemReason: string | null,
+    createdAt: Date,
+    usrId: string,
+    statusId: number,
+    responseDeadline: Date | null
+}

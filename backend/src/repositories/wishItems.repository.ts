@@ -1,10 +1,9 @@
 import pool from "../db/connection.js";
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import type { CreateWishItem } from "../types/index.js";
+import type { CreateWishItem, WishItem } from "../types/index.js";
 
-type CategoryRow = RowDataPacket & {
-    categoryId: number;
-};
+type CategoryRow = RowDataPacket & { categoryId: number; };
+type WishItemRow = RowDataPacket & WishItem;
 
 export const createWishItem = async (
   wishItem: CreateWishItem
@@ -52,3 +51,19 @@ export  const existsCategory = async (categoryId: number): Promise<boolean> => {
     const [result] = await pool.execute<CategoryRow[]>(sql, values);
     return result.length >= 1;
 }
+
+export const findWishItemById = async (wishItemId: string): Promise<WishItem | null> => {
+    const sql = `
+        SELECT *
+        FROM wish_items
+        WHERE wishItemId = ?
+    `;
+    const values = [wishItemId];
+    const [result] = await pool.execute<WishItemRow[]>(sql, values);
+    const wishItemInfo = result[0]
+    if (wishItemInfo){
+        return wishItemInfo;
+    }else{
+        return null;
+    }
+};

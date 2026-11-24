@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { createWishItem,existsCategory } from "../repositories/wishItems.repository.js";
-import type { CreateWishItem } from "../types/index.js";
+import { createWishItem,existsCategory,findWishItemById } from "../repositories/wishItems.repository.js";
+import type { CreateWishItem, WishItem } from "../types/index.js";
 
 export const createWishItemService = async (
     wishItem: Omit<CreateWishItem, "wishItemId" | "usrId" | "statusId">,
@@ -23,4 +23,9 @@ export const createWishItemService = async (
             throw new Error("指定されたカテゴリが見つかりませんでした")
         }
 
+};
+
+export const findWishItemByIdService = async (wishItemId: string): Promise<WishItem | null> => {
+    const wishItemInfo = await findWishItemById(wishItemId);
+    return wishItemInfo;
 };
