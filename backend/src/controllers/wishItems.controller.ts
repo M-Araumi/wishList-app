@@ -1,4 +1,4 @@
-import { createWishItemService, findWishItemByIdService, updateWishItemService } from "../services/wishItems.service.js";
+import { createWishItemService, findWishItemByIdService, updateWishItemService, deleteWishItemService } from "../services/wishItems.service.js";
 import { validateCreateWishItem, validateUpdateWishItem } from "../validators/wishItems.validator.js";
 import type { Context } from "hono";
 
@@ -71,5 +71,31 @@ export const updateWishItemController = async (c: Context) => {
         }
         return c.json({message: "予期せぬエラーが発生しました"},500);
     }
+};
 
-}
+export const deleteWishItemController = async (c: Context) => {
+    try{
+        const wishItemId = c.req.param("wishItemId");
+        if (!wishItemId) return c.json({message:"入力内容が不正です"},400);
+        const result = await deleteWishItemService(wishItemId);
+        if (result === 1){
+           return c.json({message: "ほしいものを削除しました"},200);
+        }else{
+            return c.json({message: "サーバー内でエラーが発生しました"},500);
+        }
+    }catch(error){
+                if(
+            error instanceof Error &&
+            error.message === "指定された申請が見つかりませんでした"
+        ){
+            return c.json({message: error.message},404);
+        }
+                if(
+            error instanceof Error &&
+            error.message === "現在の状態では申請を削除できません"
+        ){
+            return c.json({message: error.message},409);
+        }
+        return c.json({message: "予期せぬエラーが発生しました"},500);
+    }
+};

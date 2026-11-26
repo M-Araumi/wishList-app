@@ -1,6 +1,7 @@
 import pool from "../db/connection.js";
 import type { ResultSetHeader, RowDataPacket, ExecuteValues } from "mysql2/promise";
 import type { CreateWishItem, WishItem, UpdateWishItemRequest } from "../types/index.js";
+import wishItems from "../routes/wishItems.routes.js";
 
 type CategoryRow = RowDataPacket & { categoryId: number; };
 type WishItemRow = RowDataPacket & WishItem;
@@ -87,5 +88,18 @@ export const updateWishItem = async (
         values
     );
 
+    return result.affectedRows;
+};
+
+export const deleteWishItem = async( wishItemId:string):Promise<number> => {
+    const sql = `
+        DELETE FROM wish_items
+        WHERE wishItemId = ?
+    `;
+    const values = [wishItemId];
+    const [result] = await pool.execute<ResultSetHeader>(
+        sql,
+        values
+    );
     return result.affectedRows;
 };

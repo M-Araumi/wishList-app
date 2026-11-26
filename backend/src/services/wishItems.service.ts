@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { createWishItem, existsCategory, findWishItemById, updateWishItem } from "../repositories/wishItems.repository.js";
+import { createWishItem, existsCategory, findWishItemById, updateWishItem, deleteWishItem } from "../repositories/wishItems.repository.js";
 import type { CreateWishItem, WishItem, UpdateWishItemRequest } from "../types/index.js";
+import wishItems from "../routes/wishItems.routes.js";
 
 export const createWishItemService = async (
     wishItem: Omit<CreateWishItem, "wishItemId" | "usrId" | "statusId">,
@@ -38,4 +39,15 @@ export const updateWishItemService = async (changeWishItem:UpdateWishItemRequest
     }
     const affectedRows = await updateWishItem(changeWishItem, wishItemId);
     return affectedRows
+}
+
+export const deleteWishItemService = async (deleteWishItemId:string):Promise<number> => {
+    const deleteWishItemInfo = await findWishItemById(deleteWishItemId);
+    if(!deleteWishItemInfo){
+        throw new Error("指定された申請が見つかりませんでした");
+    }else{
+        if(deleteWishItemInfo.statusId === 6) throw new Error("現在の状態では申請を削除できません");
+    } 
+    const affectedRows = await deleteWishItem(deleteWishItemId);
+    return affectedRows;
 }
