@@ -29,3 +29,11 @@ export type WishItem = {
     statusId: number,
     responseDeadline: Date | null
 }
+
+export type UpdateWishItemRequest = {
+    wishItemName?: string,
+    categoryId?: number,
+    wishItemAmount?: number,
+    wishItemPriority?: number,
+    wishItemReason?: string | null
+}

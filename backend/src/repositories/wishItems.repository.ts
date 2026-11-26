@@ -1,13 +1,11 @@
 import pool from "../db/connection.js";
-import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import type { CreateWishItem, WishItem } from "../types/index.js";
+import type { ResultSetHeader, RowDataPacket, ExecuteValues } from "mysql2/promise";
+import type { CreateWishItem, WishItem, UpdateWishItemRequest } from "../types/index.js";
 
 type CategoryRow = RowDataPacket & { categoryId: number; };
 type WishItemRow = RowDataPacket & WishItem;
 
-export const createWishItem = async (
-  wishItem: CreateWishItem
-): Promise<number> => {
+export const createWishItem = async ( wishItem: CreateWishItem ): Promise<number> => {
     const sql = `
         INSERT INTO wish_items (
             wishItemId,
@@ -50,7 +48,7 @@ export  const existsCategory = async (categoryId: number): Promise<boolean> => {
     const values = [categoryId];
     const [result] = await pool.execute<CategoryRow[]>(sql, values);
     return result.length >= 1;
-}
+};
 
 export const findWishItemById = async (wishItemId: string): Promise<WishItem | null> => {
     const sql = `
@@ -66,4 +64,28 @@ export const findWishItemById = async (wishItemId: string): Promise<WishItem | n
     }else{
         return null;
     }
+};
+
+export const updateWishItem = async (
+    updateWishItem: UpdateWishItemRequest,
+    wishItemId: string
+): Promise<number> => {
+    const setClauses: string[] = [];
+    const values: ExecuteValues[] = [];
+    for (const [key, value] of Object.entries(updateWishItem)) {
+        setClauses.push(`${key} = ?`);
+        values.push(value);
+    }
+    const sql = `
+        UPDATE wish_items
+        SET ${setClauses.join(", ")}
+        WHERE wishItemId = ?
+    `;
+    values.push(wishItemId);
+    const [result] = await pool.execute<ResultSetHeader>(
+        sql,
+        values
+    );
+
+    return result.affectedRows;
 };
