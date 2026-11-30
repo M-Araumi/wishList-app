@@ -22,15 +22,10 @@ export const validateCreateWishItem = (request: unknown): request is CreateWishI
     if (data.wishItemPriority < 1 || data.wishItemPriority > 5) return false;
     if (typeof data.categoryId !== "number") return false;
     if (!(Number.isInteger(data.categoryId))) return false;
-    if (
-        data.wishItemReason !== null  &&
-        typeof data.wishItemReason !== "string"
-    ) return false;
-    if (
-        data.wishItemReason !== null  &&
-        typeof data.wishItemReason === "string" &&
-        data.wishItemReason.trim() === ""
-    ) return false;
+    if ( data.wishItemReason !== null && data.wishItemReason !== undefined ) {
+        if ( typeof data.wishItemReason !== "string" ) return false;
+        if ( typeof data.wishItemReason === "string" && data.wishItemReason.trim() === "" ) return false;
+    }
     return true;
 };
 

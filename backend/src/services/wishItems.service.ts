@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { createWishItem, existsCategory, findWishItemById, updateWishItem, deleteWishItem } from "../repositories/wishItems.repository.js";
 import type { CreateWishItem, WishItem, UpdateWishItemRequest } from "../types/index.js";
-import wishItems from "../routes/wishItems.routes.js";
 
 export const createWishItemService = async (
     wishItem: Omit<CreateWishItem, "wishItemId" | "usrId" | "statusId">,
@@ -11,6 +10,7 @@ export const createWishItemService = async (
         if(exists){
             const data = {
                 ...wishItem,
+                wishItemReason: wishItem.wishItemReason ?? null,
                 wishItemId: randomUUID(),
                 usrId,
                 statusId: 1
@@ -31,8 +31,13 @@ export const findWishItemByIdService = async (wishItemId: string): Promise<WishI
 };
 
 export const updateWishItemService = async (changeWishItem:UpdateWishItemRequest, wishItemId:string):Promise<number> => {
-    const wishItemExists = await findWishItemByIdService(wishItemId);
-    if(!wishItemExists) throw new Error("指定された申請が見つかりませんでした");
+    const updateWishItemInfo = await findWishItemByIdService(wishItemId);
+    if (!updateWishItemInfo){
+        throw new Error("指定された申請が見つかりませんでした");
+    }else{
+        if(updateWishItemInfo.statusId === 6)
+            throw new Error("現在の状態では申請内容を変更できません");
+    }
     if (changeWishItem.categoryId !== undefined){
         const categoryExists = await existsCategory(changeWishItem.categoryId);
         if(!categoryExists) throw new Error("指定されたカテゴリが見つかりませんでした");
@@ -46,7 +51,8 @@ export const deleteWishItemService = async (deleteWishItemId:string):Promise<num
     if(!deleteWishItemInfo){
         throw new Error("指定された申請が見つかりませんでした");
     }else{
-        if(deleteWishItemInfo.statusId === 6) throw new Error("現在の状態では申請を削除できません");
+        if(deleteWishItemInfo.statusId === 6)
+            throw new Error("現在の状態では申請を削除できません");
     } 
     const affectedRows = await deleteWishItem(deleteWishItemId);
     return affectedRows;
