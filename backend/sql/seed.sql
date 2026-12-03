@@ -17,3 +17,6 @@ VALUES
     ('学校'),
     ('会社'),
     ('その他（詳細は事由）');
+
+INSERT INTO users (usrId, loginId, usrName, usrType, passwordHash)
+VALUES ('test-user-001', 'test-login-001', 'テストユーザー', 2, 'test-password');
