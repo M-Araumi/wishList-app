@@ -4,12 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "dev": "node --env-file=.env --import tsx --watch src/index.ts",
-  "build": "tsc",
-  "start": "node --env-file=.env dist/index.js",
-  "typecheck": "tsc --noEmit",
-  "test": "vitest run"
-},
+    "dev": "node --env-file=.env --import tsx --watch src/index.ts",
+    "build": "tsc",
+    "start": "node --env-file=.env dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
+    "dotenv": "^18.0.10",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.0.4"
