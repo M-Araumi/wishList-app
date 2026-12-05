@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
-import dotenv from "dotenv";
+import { loadTestEnv } from "./src/config/testEnv.js";
 
-dotenv.config({ path: ".env.test" });
+loadTestEnv(".env.test");
 
 export default defineConfig({
     test: {
