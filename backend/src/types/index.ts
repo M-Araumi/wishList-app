@@ -4,7 +4,7 @@ export type CreateWishItem = {
     categoryId: number,
     wishItemAmount: number,
     wishItemPriority: number,
-    wishItemReason: string | null,
+    wishItemReason?: string | null,
     usrId: string,
     statusId: number    
 }
@@ -14,7 +14,7 @@ export type CreateWishItemRequest = {
     categoryId: number,
     wishItemAmount: number,
     wishItemPriority: number,
-    wishItemReason: string | null
+    wishItemReason?: string | null
 }
 
 export type WishItem = {

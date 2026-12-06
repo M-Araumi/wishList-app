@@ -26,7 +26,7 @@ export const createWishItem = async ( wishItem: CreateWishItem ): Promise<number
         wishItem.categoryId,
         wishItem.wishItemAmount,
         wishItem.wishItemPriority,
-        wishItem.wishItemReason,
+        wishItem.wishItemReason ?? null,
         wishItem.usrId,
         wishItem.statusId
     ];
